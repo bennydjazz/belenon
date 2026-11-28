@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Factions · Belenon: Roots</title>
+<meta name="description" content="The five factions of Belenon: Roots: the Cadenza Conservatory, the Improvisari, the Hearthsong Circle, the Deltari Wanderers and the Jubilee Revival. Who they are, what they believe, how they look and where they make their music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..100,500..900&family=Open+Sans:ital,wght@0,400..700;1,400..600&display=swap">
+<link rel="stylesheet" href="site.css?v=53fdb012">
+<style>
+/* Symbol strip that sticks to the top and jumps to each faction. Each link is the faction's silhouette, used as a mask
+   so it can be tinted (the silhouettes are black, and the page is dark). */
+.jump { position: sticky; top: var(--site-bar, 0px); z-index: 5; background: rgba(30,22,17,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.jump ul { list-style: none; margin: 0 auto; padding: 8px 16px; display: flex; justify-content: center; gap: 6px; overflow-x: auto; max-width: 1120px; }
+.jump a { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--ink-soft); flex: none;
+  font-family: var(--head); font-stretch: 92%; text-transform: uppercase; font-weight: 600; font-size: .95rem; box-shadow: inset 0 0 0 1px var(--line); }
+.jump a:hover, .jump a.on { color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+.jump .sil { width: 30px; height: 30px; flex: none; background: currentColor;
+  -webkit-mask: var(--sil) center / contain no-repeat; mask: var(--sil) center / contain no-repeat; }
+
+.faction { padding-block: 64px; border-bottom: 1px solid var(--line); scroll-margin-top: calc(72px + var(--site-bar, 0px)); }
+.faction-head { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+.faction-head > .symbol { width: 140px; height: 140px; border-radius: 50%; background: #f1e6d2; box-shadow: 0 0 0 3px var(--gold); display: grid; place-items: center; }
+.faction-head > .symbol img { width: 72%; height: 72%; object-fit: contain; }
+.faction-head h2 { margin: 0 0 6px; font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.faction-head .genre { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; font-weight: 600; color: var(--gold); font-size: 1.2rem; margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pips { display: inline-flex; gap: 4px; }
+.pip { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.35); }
+.pip.W { background: #f6eecb; } .pip.U { background: #3d7fd6; } .pip.B { background: #2a2330; box-shadow: inset 0 0 0 1.5px #8d8296; } .pip.R { background: #d9442c; } .pip.G { background: #2f8f4e; }
+.creed { font-style: italic; font-size: 1.35rem; margin: 0 0 24px; color: var(--ink); }
+.creed cite { display: block; font-style: normal; font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+.body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.body figure, .art figure { margin: 0; }
+.body figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.body figcaption, .art figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
+.body h3, .sub { font-family: var(--head); font-stretch: 92%; text-transform: uppercase; letter-spacing: normal; font-size: 1.25rem; color: var(--gold); margin: 22px 0 6px; }
+.body h3:first-child { margin-top: 0; }
+.body p { margin: 0; color: var(--ink-soft); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: 16px; }
+.facts dt { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; color: var(--ink); font-weight: 600; }
+.facts dd { margin: 0; color: var(--ink-soft); }
+.more { margin: 18px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.more a { font-weight: 600; }
+
+/* Art: the prerelease emblem beside the concept sheet (equal heights), then two card paintings of the faction's people and places */
+.art { margin-top: 32px; }
+.art .top { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; }
+.art .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+.art img { width: 100%; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.45); object-fit: cover; }
+.art .top figure:first-child img { aspect-ratio: 1 / 1; }
+.art .top figure:last-child img, .art .cards img { aspect-ratio: 3 / 2; }
+
+.next { text-align: center; padding-block: 56px; }
+.next .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .topbar img { height: 40px; }
+  .faction { padding-block: 44px; }
+  .faction-head { grid-template-columns: 84px 1fr; gap: 16px; } .faction-head > .symbol { width: 84px; height: 84px; }
+  .creed { font-size: 1.15rem; }
+  .body, .art .top { grid-template-columns: 1fr; gap: 20px; }
+  .art .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .jump ul { justify-content: flex-start; } .jump a span.name { display: none; } .jump a { padding: 6px 10px; }
+}
+</style>
+
+<style>
+:root { --site-bar: 56px; }
+.site-bar { position: sticky; top: 0; z-index: 19; height: var(--site-bar); box-sizing: border-box; background: rgba(13,14,19,.94);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 1px solid #2c303c; }
+.site-bar .in { max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-bar .logo img { height: 40px; width: auto; display: block; }
+.site-bar .home { padding: 8px 14px; border-radius: 999px; color: #f1ede4; text-decoration: none; box-shadow: inset 0 0 0 1.5px #e8b64c;
+  font: 700 15px/1 "Mona Sans", "Arial Narrow", sans-serif; font-stretch: 92%; text-transform: uppercase; letter-spacing: normal; }
+.site-bar .home:hover { background: #e8b64c; color: #1a1206; }
+.site-bar a:focus-visible { outline: 3px solid #e8b64c; outline-offset: 2px; }
+</style>
+<header class="site-bar"><div class="in"><a class="logo" href="index.html"><img src="site-art/logo.png" alt="Belenon: Roots, home"></a><a class="home" href="index.html">← Home</a></div></header>
+<header class="pagehead">
+  <img src="site-art/factions/header.jpg" alt="" style="object-position: 50% 30%">
+  <div class="wrap">
+    <p class="eyebrow">Five sounds, five Winds</p>
+    <h1>The Factions of Belenon</h1>
+    <p class="lede">Each faction is a kind of music with its own people, its own home and its own creed. One of them has always decided what counts as music. The other four have come to be heard.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a faction"><ul id="jump"></ul></nav>
+<main class="wrap" id="factions"></main>
+
+<section class="next wrap">
+  <h2>Hear Them Play</h2>
+  <div class="btns">
+    <a class="btn" href="songbook.html">Open the Songbook</a>
+    <a class="btn ghost" href="mechanics-article.html">How Roots plays</a>
+    <a class="btn ghost" href="story.html">Read the story</a>
+    <a class="btn ghost" href="card-gallery.html">View the cards</a>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..100,500..900&family=Open+Sans:wght@400..700&display=swap">
+<style>
+.site-subnav { background: #0d0e13; border-top: 1px solid #2c303c; padding: 28px 16px 8px; text-align: center; }
+.site-subnav h2 { margin: 0 0 14px; color: #e8b64c; font: 800 1rem/1 "Mona Sans", "Arial Narrow", sans-serif; font-stretch: 92%; text-transform: uppercase; letter-spacing: normal; border: 0; padding: 0; }
+.site-subnav ul { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 1000px; }
+.site-subnav a, .site-subnav span { display: block; padding: 9px 16px; border-radius: 999px; font: 700 1rem/1 "Mona Sans", "Arial Narrow", sans-serif; font-stretch: 92%;
+  text-transform: uppercase; text-decoration: none; color: #f1ede4; box-shadow: inset 0 0 0 1.5px #e8b64c; }
+.site-subnav a:hover { background: #e8b64c; color: #1a1206; }
+.site-subnav span { color: #b9b4a8; box-shadow: inset 0 0 0 1.5px #2c303c; }
+.site-foot { background: #0d0e13; color: #b9b4a8; padding: 20px 16px 36px; font: 14px/1.5 "Open Sans", Helvetica, Arial, sans-serif; text-align: center; }
+</style>
+<nav class="site-subnav" aria-label="More from Belenon"><h2>Explore Belenon</h2><ul><li><a href="index.html">Home</a></li><li><a href="story.html">The Story</a></li><li><span aria-current="page">The Factions</span></li><li><a href="mechanics-article.html">How Roots Plays</a></li><li><a href="songbook.html">The Songbook</a></li><li><a href="card-gallery.html">Card Gallery</a></li><li><a href="sample-pack.html">Crack a Pack</a></li></ul></nav>
+<footer class="wrap">Unofficial fan content, not approved or endorsed by Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</footer>
+
+<script src="factions.js?v=dcce5727"></script>
+<script>
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+document.getElementById("jump").innerHTML = FACTIONS.map(f =>
+  `<li><a href="#${f.id}" title="${esc(f.name)}"><span class="sil" style="--sil: url(site-art/symbols/${f.id}-silhouette.png)" aria-hidden="true"></span><span class="name">${esc(f.genre)}</span></a></li>`).join("");
+
+document.getElementById("factions").innerHTML = FACTIONS.map(f => {
+  const winds = [...f.colors].map(c => WINDS[c]).join(" and ");
+  return `<section class="faction" id="${f.id}" aria-labelledby="${f.id}-h">
+    <div class="faction-head">
+      <div class="symbol"><img src="site-art/symbols/${f.id}.png" alt="The ${esc(f.name)} symbol" loading="lazy"></div>
+      <div><h2 id="${f.id}-h">${esc(f.name)}</h2>
+        <p class="genre">${esc(f.genre)} · ${f.colorName} <span class="pips" aria-hidden="true">${[...f.colors].map(c => `<span class="pip ${c}"></span>`).join("")}</span></p></div>
+    </div>
+    <p class="creed">“${esc(f.quote)}”<cite>${esc(f.quoteBy)}</cite></p>
+    <div class="body">
+      <figure><img src="site-art/factions/${f.id}.jpg" alt="${esc(f.hero[2])}" loading="lazy"><figcaption>${esc(f.hero[1])}</figcaption></figure>
+      <div>
+        <h3>Who they are</h3><p>${esc(f.who)}</p>
+        <h3>How they look</h3><p>${esc(f.look)}</p>
+        <h3>Where they play</h3><p>${esc(f.place)}</p>
+        <dl class="facts">
+          <dt>Home</dt><dd>${esc(f.home)}</dd>
+          <dt>Winds</dt><dd>${cap(winds)}</dd>
+          <dt>Peoples</dt><dd>${esc(f.people)}</dd>
+          <dt>Legend</dt><dd>${esc(f.hero[1])}</dd>
+        </dl>
+        <p class="more"><a href="mechanics-article.html#${f.id}">See how they play in How Roots Plays</a><a href="songbook.html#${f.id}">Hear their songs in the Songbook</a></p>
+      </div>
+    </div>
+    <div class="art">
+      <div class="top">
+        <figure><img src="site-art/emblems/${f.id}.jpg" alt="${esc(f.emblemAlt)}" loading="lazy"><figcaption>Prerelease emblem</figcaption></figure>
+        <figure><img src="site-art/factions/${f.id}-sheet.jpg" alt="${esc(f.sheetAlt)}" loading="lazy"><figcaption>${esc(f.sheet)}</figcaption></figure>
+      </div>
+      <div class="cards">
+        ${f.art.map(([file, name, alt]) => `<figure><img src="site-art/factions/${file}.jpg" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(name)}</figcaption></figure>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}).join("");
+
+// The sections are built after load, so jump to a #faction link from another page by hand
+const jumpToHash = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "instant" }); };
+jumpToHash(); addEventListener("load", jumpToHash);
+
+// Light up the strip's symbol for the faction in view
+const jumpLinks = Object.fromEntries([...document.querySelectorAll(".jump a")].map(a => [a.hash.slice(1), a]));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { Object.values(jumpLinks).forEach(a => a.classList.remove("on")); jumpLinks[e.target.id].classList.add("on"); }
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".faction").forEach(s => io.observe(s));
+</script>
+</html>

@@ -2,24 +2,23 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Belenon: Battle of the Bands</title>
-<meta name="description" content="A fan-made Magic: The Gathering set about a plane where music is magic: the story, the ten guilds, the mechanics, the card gallery, the showcase treatments and a booster pack opener.">
+<title>Belenon: Roots</title>
+<meta name="description" content="A fan-made Magic: The Gathering set about a plane where music is magic, in its warm, unplugged first generation: the story, the five factions, the mechanics, the card gallery and a booster pack opener.">
 <link rel="preload" as="image" href="site-art/key-art-wide.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..100,500..900&family=Open+Sans:ital,wght@0,400..700;1,400..600&display=swap">
-<link rel="stylesheet" href="site.css?v=d7923649">
+<link rel="stylesheet" href="site.css?v=53fdb012">
 <style>
-/* Hero: key art with the logo on the open stage floor */
-.hero { position: relative; margin: 0 auto; aspect-ratio: 3 / 2; max-height: 86vh; width: 100%; overflow: hidden; background: #8fb4dc; }
+/* Hero: key art with the logo on the open road in front of the band */
+.hero { position: relative; margin: 0 auto; aspect-ratio: 3 / 2; max-height: 86vh; width: 100%; overflow: hidden; background: #b9774a; }
 .hero > img.key { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 24%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-.hero h1 { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); width: min(44%, 620px); margin: 0; z-index: 1; }
-.hero h1 img { width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(10, 10, 30, .6)); }
+.hero h1 { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); width: min(46%, 640px); margin: 0; z-index: 1; }
+.hero h1 img { width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(30, 12, 4, .65)); }
 
 .intro { text-align: center; padding-block: 28px 56px; }
-/* 85ch: four lines on desktop with a well-filled last line (measured 2026-10-16; re-measure if the copy or font changes) */
-.intro p.lede { max-width: 85ch; margin: 0 auto; color: var(--ink-soft); font-size: 1.15rem; text-wrap: pretty; }
+.intro p.lede { max-width: 80ch; margin: 0 auto; color: var(--ink-soft); font-size: 1.15rem; text-wrap: pretty; }
 
 /* Feature tabs: each is a teaser with a link to its own page */
 .features { background: var(--band); padding: 0 0 64px; border-top: 1px solid var(--line); }
@@ -28,134 +27,153 @@
   border-bottom: 4px solid transparent; cursor: pointer; }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
-/* text tops line up across the tabs (the Guilds tab's ring is taller than the other tabs' pictures) */
 .panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; min-height: 420px; }
 .panel[hidden] { display: none; }
 .panel > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
 .panel h3 { font-size: 2.2rem; line-height: 1.05; margin: 0 0 14px; }
 .panel p { color: var(--ink-soft); margin: 0 0 14px; }
+.links { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* The Guilds tab: ten emblems in a ring around the chosen guild */
+/* The Factions tab: five emblems in a ring around the chosen faction */
 .ring { position: relative; aspect-ratio: 1; width: min(100%, 500px); margin: 0 auto; }
 .ring .center { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden;
   box-shadow: 0 0 0 4px var(--gold), 0 16px 40px rgba(0,0,0,.6); }
 .ring .center img { width: 100%; height: 100%; object-fit: cover; }
-.guild-pick { position: absolute; width: 17%; aspect-ratio: 1; left: calc(50% + 41% * cos(var(--a)) - 8.5%); top: calc(50% + 41% * sin(var(--a)) - 8.5%);
+.pick { position: absolute; width: 22%; aspect-ratio: 1; left: calc(50% + 39% * cos(var(--a)) - 11%); top: calc(50% + 39% * sin(var(--a)) - 11%);
   appearance: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; overflow: hidden;
-  opacity: .6; box-shadow: 0 0 0 2px var(--line); transition: opacity .15s, transform .15s, box-shadow .15s; }
-.guild-pick img { width: 100%; height: 100%; object-fit: cover; }
-.guild-pick:hover { opacity: .9; transform: scale(1.06); }
-.guild-pick[aria-checked="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--gold); transform: scale(1.1); }
-.guild-pick:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-/* Guild music: each guild's signature song, as Apple Music's 30-second preview */
-.now { width: min(100%, 500px); margin: 22px auto 0; }
-.now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.now-label { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; font-weight: 600; color: var(--gold); margin: 0; }
-.now-toggle { appearance: none; background: none; border: 0; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); border-radius: 999px;
-  font: 600 14px/1 var(--body); padding: 7px 14px; cursor: pointer; }
-.now-toggle[aria-pressed="false"] { color: var(--ink-soft); }
-.now-title { margin: 6px 0 6px; color: var(--ink); font-size: 16px; }
-.now-link { font-size: 15px; }
-.now-credit { margin: 4px 0 0; color: var(--ink-soft); font-size: 13px; }
+  opacity: .65; box-shadow: 0 0 0 2px var(--line); transition: opacity .15s, transform .15s, box-shadow .15s; }
+.pick img { width: 100%; height: 100%; object-fit: cover; }
+.pick:hover { opacity: .95; transform: scale(1.05); }
+.pick[aria-checked="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--gold); transform: scale(1.08); }
+.pick:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pick { transition: none; } }
 .panel .genre { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; font-weight: 600; color: var(--gold); font-size: 1.15rem; margin: -6px 0 14px; }
-.panel blockquote { margin: 0 0 14px; font-style: italic; font-size: 1.2rem; color: var(--ink); }
 
 @media (max-width: 760px) {
-  .hero { aspect-ratio: 4 / 3; } .hero > img.key { object-position: 30% 30%; } .hero h1 { width: 80%; bottom: 6%; }
+  .hero { aspect-ratio: 4 / 3; } .hero h1 { width: 78%; bottom: 6%; }
   .panel { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
   .tab { font-size: 1.1rem; padding: 16px 14px 12px; }
 }
+/* Music (2026-11-28): the Factions tab plays each faction's mythic song, the Songbook tab a rotation of the rare songs,
+   as Apple Music's 30-second previews; one player, paused when you leave those tabs, the on/off choice remembered */
+.now { width: min(100%, 500px); margin: 22px auto 0; }
+.now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.now-label { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; font-weight: 600; color: var(--gold); margin: 0; }
+.now-toggle, .now-next { appearance: none; background: none; border: 0; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); border-radius: 999px;
+  font: 600 14px/1 var(--body); padding: 7px 14px; cursor: pointer; }
+.now-toggle[aria-pressed="false"] { color: var(--ink-soft); }
+.now-title { margin: 6px 0 6px; color: var(--ink); font-size: 16px; }
+.now a { font-size: 15px; }
+.now-credit { margin: 4px 0 0; color: var(--ink-soft); font-size: 13px; }
+.song-art { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 25%; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.tab[aria-selected="true"] { border-bottom-color: var(--ember); }
+.pick[aria-checked="true"] { box-shadow: 0 0 0 3px var(--gold), 0 0 0 7px var(--ember); }
 </style>
 
 <header class="hero">
-  <img class="key" src="site-art/key-art-wide.jpg" alt="Amadeus, a punk violinist, faces Salieri, a conductor, across the stage of the Gale, with the War Anthem saxophone on its dais between them.">
-  <h1><img src="site-art/logo.png" alt="Belenon: Battle of the Bands"></h1>
+  <img class="key" src="site-art/key-art-wide.jpg" alt="A traveling band of Belenon's peoples plays together on a red dirt road: a Leonin fiddler, a Loxodon father with his daughter on his shoulders, an Aven conductor, a Frogfolk slide guitarist, a Rhox trombonist and a Ratfolk banjo player, their five Winds braiding overhead.">
+  <h1><img src="site-art/logo.png" alt="Belenon: Roots"></h1>
 </header>
 
 <main>
   <section class="intro wrap">
-    <p class="eyebrow">New expansion | Belenon: Battle of the Bands</p>
+    <p class="eyebrow">New expansion | Belenon: Roots</p>
     <h2>Take the Stage</h2>
-    <p class="lede">The first Battle of the Bands since the Phyrexian invasion is here. On Belenon, music is the Sacred Winds given shape, and a plane that survived the Hush now settles its disputes with songs instead of swords. Ten guilds, each a genre with its own sound and style of play, are heading to the Windriddle Palaces for the Gale. Pick your genre, tune up, and take the stage.</p>
+    <p class="lede">On Belenon, music is magic, carried on five Sacred Winds. This is the plane's first generation of song: warm, unplugged and handmade, played in palaces, on porches, at crossroads and under revival tents. The Cadenza Conservatory decides what counts as real music, and four other kinds of music refuse to wait for its permission. Pick your sound, learn your part, and play.</p>
   </section>
 
   <section class="features" aria-label="About the set">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="true">The Story</button>
-      <button class="tab" role="tab" id="tab-guilds" aria-controls="panel-guilds" aria-selected="false" tabindex="-1">The Guilds</button>
+      <button class="tab" role="tab" id="tab-factions" aria-controls="panel-factions" aria-selected="false" tabindex="-1">The Factions</button>
       <button class="tab" role="tab" id="tab-mech" aria-controls="panel-mech" aria-selected="false" tabindex="-1">The Mechanics</button>
+      <button class="tab" role="tab" id="tab-songbook" aria-controls="panel-songbook" aria-selected="false" tabindex="-1">The Songbook</button>
       <button class="tab" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false" tabindex="-1">The Cards</button>
     </div>
     <div class="wrap">
       <div class="panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story">
-        <img src="site-art/story.jpg" alt="The War Anthem soprano saxophone stands on the Seat of the Winds in the Windriddle Palaces, a ribbon of red wind coiling around it." loading="lazy">
+        <img src="site-art/story.jpg" alt="A Loxodon girl plays her small guitar on her father&#x27;s knee while the congregation listens." loading="lazy">
         <div>
-          <h3>The Gale</h3>
-          <p>Once a generation, Belenon's Royal Knights call the Gale. The winner's song becomes the Anthem, sung across the plane until the next Gale, and the winning guild takes the Seat of the Winds at court and keeps the War Anthem horn: the jeweled soprano saxophone that played Belenon through the Hush.</p>
-          <p>This is the first Gale since the invasion. Salieri, court composer of the Cadenza Conservatory, expects to win, until his former student Amadeus crashes the contest with a punk band built from Phyrexian scrap.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="story.html">Read the story</a><a class="btn ghost" href="songbook.html">The Songbook</a></div>
+          <h3>Who Counts as Music</h3>
+          <p>In the Windriddle Palaces, the Cadenza Conservatory decides what counts as real music. Out on the Long Delta, in the Lantern Quarter, on the open road and under the revival tents, four other kinds of music keep playing anyway, and the Sacred Winds keep carrying legends in from far away.</p>
+          <p>Read the story told through its cards, from the first chord to the last.</p>
+          <div class="links"><a class="btn" href="story.html">Read the story</a></div>
         </div>
       </div>
-      <div class="panel" id="panel-guilds" role="tabpanel" aria-labelledby="tab-guilds" hidden>
+      <div class="panel" id="panel-factions" role="tabpanel" aria-labelledby="tab-factions" hidden>
         <div>
-          <div class="ring" role="radiogroup" aria-label="Choose a guild">
-            <div class="center"><img id="guild-center" src="site-art/emblems/cadenza.jpg" alt=""></div>
+          <div class="ring" role="radiogroup" aria-label="Choose a faction">
+            <div class="center"><img id="faction-center" src="site-art/emblems/cadenza.jpg" alt=""></div>
           </div>
-          <div class="now" aria-label="Guild music">
-            <div class="now-head">
-              <p class="now-label">Now playing</p>
-              <button class="now-toggle" id="music-toggle" aria-pressed="true">Music on</button>
-            </div>
-            <p class="now-title" id="now-title"></p>
-            <audio id="guild-audio" loop preload="none"></audio>
-            <a class="now-link" id="now-link" href="#" target="_blank" rel="noopener">Listen on Apple Music</a>
+          <div class="now" aria-label="Faction music">
+            <div class="now-head"><p class="now-label">Now playing</p><button class="now-toggle" type="button" aria-pressed="true">Music on</button></div>
+            <p class="now-title" id="faction-song"></p>
+            <a id="faction-song-link" href="#" target="_blank" rel="noopener">Listen on Apple Music</a>
             <p class="now-credit">Previews courtesy of Apple Music.</p>
           </div>
         </div>
         <div aria-live="polite">
-          <h3 id="guild-name"></h3>
-          <p class="genre" id="guild-genre"></p>
-          <blockquote id="guild-creed"></blockquote>
-          <p id="guild-blurb"></p>
-          <a class="btn" id="guild-link" href="guilds.html">Meet the guilds</a>
+          <h3 id="faction-name"></h3>
+          <p class="genre" id="faction-genre"></p>
+          <p id="faction-blurb"></p>
+          <a class="btn" id="faction-link" href="factions.html">Meet the factions</a>
         </div>
       </div>
       <div class="panel" id="panel-mech" role="tabpanel" aria-labelledby="tab-mech" hidden>
-        <img src="site-art/mechanics.jpg" alt="The five Sacred Winds stream in colored ribbons across a dark sky, carrying glowing notes." loading="lazy">
+        <img src="site-art/mechanics.jpg" alt="Five ribbons of colored wind carry glowing notes over a country crossroads." loading="lazy">
         <div>
-          <h3>Practice, Perform, Play Out</h3>
-          <p><strong>Etudes</strong> are the guilds' practice pieces: find them with <strong>compose</strong>, then play out a quick two-chapter Saga, a setup and its payoff. <strong>Saga creatures</strong> are famous songs whose last verse calls the real legend on stage.</p>
-          <p>Join the band with <strong>Instruments</strong>, and settle old grudges in <strong>Contests</strong>, the set's battles, which reward you for as long as you can keep them standing.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mechanics-article.html">Read the mechanics</a><a class="btn ghost" href="draft-archetypes.html">Draft archetypes</a></div>
+          <h3>Five Ways to Play</h3>
+          <p>The Conservatory's creatures <strong>compose</strong> as they write the music down. The Improvisari <strong>riff</strong>, casting spells in the middle of someone else's. Hearthsong tells tall tales that <strong>exaggerate</strong> its creatures, the Deltari make a <strong>turnaround</strong> from the graveyard, and the Jubilee Revival answers with <strong>call and response</strong>.</p>
+          <p>And the set's famous songs are Sagas with a surprise in the last verse: when the song ends, it turns over and the legend who made it famous takes the stage.</p>
+          <div class="links"><a class="btn" href="mechanics-article.html">How Roots plays</a></div>
+        </div>
+      </div>
+      <div class="panel" id="panel-songbook" role="tabpanel" aria-labelledby="tab-songbook" hidden>
+        <div>
+          <img class="song-art" id="song-art" src="" alt="" loading="lazy">
+          <div class="now" aria-label="Songbook music">
+            <div class="now-head"><p class="now-label">Now playing</p><span><button class="now-next" type="button" id="song-next">Next song</button> <button class="now-toggle" type="button" aria-pressed="true">Music on</button></span></div>
+            <p class="now-title" id="song-title"></p>
+            <a id="song-link" href="#" target="_blank" rel="noopener">Listen on Apple Music</a>
+            <p class="now-credit">Previews courtesy of Apple Music.</p>
+          </div>
+        </div>
+        <div>
+          <h3>The Songs Behind the Cards</h3>
+          <p>Every Saga creature in Roots is a real song. Play its chapters and, when the song ends, the card turns over and the musician who made it famous takes the stage: Bach and Hildegard, Ella and Duke, Woody Guthrie and Odetta, B.B. King and Ma Rainey, Aretha and Mahalia.</p>
+          <p>The Songbook tells each song's story, a little of its history, and how every chapter on the card plays it.</p>
+          <div class="links"><a class="btn" href="songbook.html">Open the Songbook</a><a class="btn ghost" id="song-entry" href="songbook.html">Read this song</a></div>
         </div>
       </div>
       <div class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
-        <img src="site-art/gale.jpg" alt="Every guild plays together on the great stage of the Gale." loading="lazy">
+        <img src="site-art/cards.jpg" alt="The whole Conservatory company plays the final movement, lifted off the stage on wings of wind." loading="lazy">
         <div>
           <h3>Every Card on the Bill</h3>
-          <p>Browse all 290 cards in Belenon: Battle of the Bands, with full card text and filters for color, rarity and guild.</p>
-          <p>Then see the showcase treatments: legends billed on genre-perfect <strong>Concert Posters</strong>, Magic favorites pressed as <strong>Vinyl Classics</strong>, and 20 full-art basics that join into one map of Belenon. Or crack a 14-card booster and see what you open.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="card-gallery.html">Card Gallery</a><a class="btn ghost" href="showcase-article.html">Showcase Treatments</a><a class="btn ghost" href="sample-pack.html">Crack a Pack</a></div>
+          <p>Browse all 280 cards in Belenon: Roots, with full card text, search, and filters for color, rarity, card type and faction.</p>
+          <p>Or crack a 14-card booster and see what you open.</p>
+          <div class="links"><a class="btn" href="card-gallery.html">Card Gallery</a><a class="btn ghost" href="sample-pack.html">Crack a Pack</a></div>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="wrap">Unofficial fan content, not approved or endorsed by Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</footer>
 
-<script src="guilds.js?v=b9c0bc7e"></script>
+<audio id="music" preload="none"></audio>
+<script src="songs.js?v=871d4cc4"></script>
 <script>
 // Feature tabs: click or arrow keys
 const tabs = [...document.querySelectorAll(".tab")];
+let openTab = "tab-story";
 function showTab(t) {
   tabs.forEach(x => {
     const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
     document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
   });
-  guildsOpen = t.id === "tab-guilds";
-  guildsOpen ? playCurrent() : audio.pause();
+  openTab = t.id;
+  if (openTab === "tab-songbook" && !songShown) showSong(Math.floor(Math.random() * FEATURED_SONGS.length));
+  playCurrent();
 }
 tabs.forEach((t, i) => {
   t.addEventListener("click", () => showTab(t));
@@ -165,60 +183,81 @@ tabs.forEach((t, i) => {
   });
 });
 
-// The guild ring: ten emblems clockwise from the top; picking one fills the teaser and points the link at that guild
-const ring = document.querySelector(".ring");
-const picks = GUILDS.map((g, i) => {
-  const b = document.createElement("button");
-  b.className = "guild-pick"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", g.name);
-  b.style.setProperty("--a", `${-90 + i * 36}deg`);
-  b.innerHTML = `<img src="site-art/emblems/${g.id}.jpg" alt="">`;
-  ring.appendChild(b); return b;
-});
-function pickGuild(i, focus) {
-  const g = GUILDS[i];
-  picks.forEach((b, j) => { b.setAttribute("aria-checked", i === j); b.tabIndex = i === j ? 0 : -1; });
-  document.getElementById("guild-center").src = `site-art/emblems/${g.id}.jpg`;
-  document.getElementById("guild-name").textContent = g.name;
-  document.getElementById("guild-genre").textContent = `${g.genre} · ${g.colorName}`;
-  document.getElementById("guild-creed").textContent = `“${g.creed}”`;
-  document.getElementById("guild-blurb").textContent = g.blurb;
-  const link = document.getElementById("guild-link");
-  link.href = `guilds.html#${g.id}`; link.textContent = `More on the ${g.name.replace(/^The /, "")}`;
-  document.getElementById("now-title").textContent = `${g.song.title} · ${g.song.artist}`;
-  document.getElementById("now-link").href = g.song.link;
-  current = g;
-  if (focus) picks[i].focus();
+// Music: one player for both tabs. A song starts when its tab opens (a click, so the browser lets it play with sound), fades in,
+// and pauses when you leave; the on/off choice is remembered for this viewer
+const audio = document.getElementById("music");
+let musicOn = true, fade;
+try { musicOn = localStorage.getItem("roots-music") !== "off"; } catch (e) {}
+const toggles = [...document.querySelectorAll(".now-toggle")];
+const showToggles = () => toggles.forEach(b => { b.setAttribute("aria-pressed", musicOn); b.textContent = musicOn ? "Music on" : "Music off"; });
+showToggles();
+toggles.forEach(b => b.addEventListener("click", () => {
+  musicOn = !musicOn; showToggles();
+  try { localStorage.setItem("roots-music", musicOn ? "on" : "off"); } catch (e) {}
   playCurrent();
-}
-
-// Guild music: the song starts when the Guilds tab opens (a click, so the browser lets it play with sound), switches with the
-// guild and fades in, pauses when you leave the tab; the on/off toggle is remembered for this viewer
-const audio = document.getElementById("guild-audio");
-let current, guildsOpen = false, fade;
-let musicOn = true;
-try { musicOn = localStorage.getItem("belenon-music") !== "off"; } catch (e) {}
-const toggle = document.getElementById("music-toggle");
-const showToggle = () => { toggle.setAttribute("aria-pressed", musicOn); toggle.textContent = musicOn ? "Music on" : "Music off"; };
-showToggle();
-toggle.addEventListener("click", () => {
-  musicOn = !musicOn; showToggle();
-  try { localStorage.setItem("belenon-music", musicOn ? "on" : "off"); } catch (e) {}
-  musicOn ? playCurrent() : audio.pause();
-});
+}));
 function playCurrent() {
-  if (!guildsOpen || !current || !musicOn) return;
-  if (audio.dataset.song !== current.id) { audio.src = current.song.preview; audio.dataset.song = current.id; }
+  const song = openTab === "tab-factions" ? factionSong : openTab === "tab-songbook" ? featured : null;
+  if (!song || !musicOn) { audio.pause(); return; }
+  if (audio.dataset.code !== song.code) { audio.src = song.preview; audio.dataset.code = song.code; }
   clearInterval(fade); audio.volume = 0;
   audio.play().catch(() => {});
   fade = setInterval(() => { audio.volume = Math.min(1, audio.volume + 0.08); if (audio.volume >= 1) clearInterval(fade); }, 60);
 }
+audio.addEventListener("ended", () => { if (openTab === "tab-songbook") { showSong(featuredAt + 1); playCurrent(); } else { audio.currentTime = 0; audio.play().catch(() => {}); } });
+
+// The faction ring: five emblems clockwise from the top in color order (W-U-R-G-B around the ring); picking one fills the
+// teaser, switches the song and points the link at that faction
+const FACTIONS = [
+  { id: "cadenza", name: "Cadenza Conservatory", genre: "Classical · White-Blue", blurb: "The Conservatory's Royal Knights and Aven keep music exactly as it was written, in the wind-combed Windriddle Palaces. For generations they have decided what counts as music on Belenon." },
+  { id: "improvisari", name: "The Improvisari", genre: "Jazz · Blue-Red", blurb: "Night Aven in midnight-blue suits who play the Lantern Quarter of Bellmouth after midnight. No tune goes the same way twice, and the best note is the one nobody saw coming." },
+  { id: "hearthsong", name: "Hearthsong Circle", genre: "Folk · Red-Green", blurb: "Loxodon travelers on the red dirt roads who sing, around every campfire, about what happened and what ought to change. Their stories grow with every telling, and anyone may walk along." },
+  { id: "deltari", name: "Deltari Wanderers", genre: "Blues · Black-Green", blurb: "Frogfolk of the Long Delta who play the blues by firelight over black water. Every hard night becomes a song, and in their songs nothing lost is ever quite gone." },
+  { id: "jubilee", name: "Jubilee Revival", genre: "Gospel · White-Black", blurb: "A Rhox congregation in white robes under the meadow tents. One voice calls, the whole tent answers, and there is always room on the bench for one more." },
+];
+let factionSong = null;
+const ring = document.querySelector(".ring");
+const picks = FACTIONS.map((f, i) => {
+  const b = document.createElement("button");
+  b.className = "pick"; b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", f.name);
+  b.style.setProperty("--a", `${-90 + i * 72}deg`);
+  b.innerHTML = `<img src="site-art/emblems/${f.id}.jpg" alt="">`;
+  ring.appendChild(b); return b;
+});
+function pickFaction(i, focus) {
+  const f = FACTIONS[i];
+  picks.forEach((b, j) => { b.setAttribute("aria-checked", i === j); b.tabIndex = i === j ? 0 : -1; });
+  document.getElementById("faction-center").src = `site-art/emblems/${f.id}.jpg`;
+  document.getElementById("faction-name").textContent = f.name;
+  document.getElementById("faction-genre").textContent = f.genre;
+  document.getElementById("faction-blurb").textContent = f.blurb;
+  const link = document.getElementById("faction-link");
+  link.href = `factions.html#${f.id}`; link.textContent = `More on ${f.name.startsWith("The ") ? f.name : "the " + f.name}`;
+  factionSong = FACTION_SONGS[f.id];
+  document.getElementById("faction-song").textContent = `${factionSong.title} · ${factionSong.artist}`;
+  document.getElementById("faction-song-link").href = factionSong.link;
+  if (focus) picks[i].focus();
+  playCurrent();
+}
 picks.forEach((b, i) => {
-  b.addEventListener("click", () => pickGuild(i));
+  b.addEventListener("click", () => pickFaction(i));
   b.addEventListener("keydown", e => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
-    pickGuild((i + d + picks.length) % picks.length, true); e.preventDefault();
+    pickFaction((i + d + picks.length) % picks.length, true); e.preventDefault();
   });
 });
-pickGuild(0);
+
+// The Songbook tab: one of the rare songs, with its Saga painting; Next song moves on, and a song that ends rolls into the next
+let featured = null, featuredAt = 0, songShown = false;
+function showSong(i) {
+  featuredAt = (i + FEATURED_SONGS.length) % FEATURED_SONGS.length; featured = FEATURED_SONGS[featuredAt]; songShown = true;
+  const img = document.getElementById("song-art");
+  img.src = `site-art/songs/${featured.code}.jpg?v=20878a3d`; img.alt = `The Saga painting for ${featured.title}`;
+  document.getElementById("song-title").textContent = `${featured.title} · ${featured.artist}`;
+  document.getElementById("song-link").href = featured.link;
+  document.getElementById("song-entry").href = `songbook.html#${featured.code.toLowerCase()}`;
+}
+document.getElementById("song-next").addEventListener("click", () => { showSong(featuredAt + 1); playCurrent(); });
+pickFaction(0);
 </script>
 </html>

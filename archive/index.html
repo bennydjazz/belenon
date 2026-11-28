@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belenon: Battle of the Bands</title>
+<meta name="description" content="A fan-made Magic: The Gathering set about a plane where music is magic: the story, the ten guilds, the mechanics, the card gallery, the showcase treatments and a booster pack opener.">
+<link rel="preload" as="image" href="site-art/key-art-wide.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..100,500..900&family=Open+Sans:ital,wght@0,400..700;1,400..600&display=swap">
+<link rel="stylesheet" href="site.css?v=d7923649">
+<style>
+/* Hero: key art with the logo on the open stage floor */
+.hero { position: relative; margin: 0 auto; aspect-ratio: 3 / 2; max-height: 86vh; width: 100%; overflow: hidden; background: #8fb4dc; }
+.hero > img.key { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 24%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.hero h1 { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); width: min(44%, 620px); margin: 0; z-index: 1; }
+.hero h1 img { width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(10, 10, 30, .6)); }
+
+.intro { text-align: center; padding-block: 28px 56px; }
+/* 85ch: four lines on desktop with a well-filled last line (measured 2026-10-16; re-measure if the copy or font changes) */
+.intro p.lede { max-width: 85ch; margin: 0 auto; color: var(--ink-soft); font-size: 1.15rem; text-wrap: pretty; }
+
+/* Feature tabs: each is a teaser with a link to its own page */
+.features { background: var(--band); padding: 0 0 64px; border-top: 1px solid var(--line); }
+.tabs { display: flex; justify-content: center; border-bottom: 1px solid var(--line); margin-bottom: 40px; flex-wrap: wrap; }
+.tab { appearance: none; background: none; border: 0; color: var(--ink-soft); font-size: 1.3rem; font-weight: 700; padding: 20px 26px 16px;
+  border-bottom: 4px solid transparent; cursor: pointer; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+/* text tops line up across the tabs (the Guilds tab's ring is taller than the other tabs' pictures) */
+.panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; min-height: 420px; }
+.panel[hidden] { display: none; }
+.panel > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.panel h3 { font-size: 2.2rem; line-height: 1.05; margin: 0 0 14px; }
+.panel p { color: var(--ink-soft); margin: 0 0 14px; }
+
+/* The Guilds tab: ten emblems in a ring around the chosen guild */
+.ring { position: relative; aspect-ratio: 1; width: min(100%, 500px); margin: 0 auto; }
+.ring .center { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 4px var(--gold), 0 16px 40px rgba(0,0,0,.6); }
+.ring .center img { width: 100%; height: 100%; object-fit: cover; }
+.guild-pick { position: absolute; width: 17%; aspect-ratio: 1; left: calc(50% + 41% * cos(var(--a)) - 8.5%); top: calc(50% + 41% * sin(var(--a)) - 8.5%);
+  appearance: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; overflow: hidden;
+  opacity: .6; box-shadow: 0 0 0 2px var(--line); transition: opacity .15s, transform .15s, box-shadow .15s; }
+.guild-pick img { width: 100%; height: 100%; object-fit: cover; }
+.guild-pick:hover { opacity: .9; transform: scale(1.06); }
+.guild-pick[aria-checked="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--gold); transform: scale(1.1); }
+.guild-pick:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+/* Guild music: each guild's signature song, as Apple Music's 30-second preview */
+.now { width: min(100%, 500px); margin: 22px auto 0; }
+.now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.now-label { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; font-weight: 600; color: var(--gold); margin: 0; }
+.now-toggle { appearance: none; background: none; border: 0; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); border-radius: 999px;
+  font: 600 14px/1 var(--body); padding: 7px 14px; cursor: pointer; }
+.now-toggle[aria-pressed="false"] { color: var(--ink-soft); }
+.now-title { margin: 6px 0 6px; color: var(--ink); font-size: 16px; }
+.now-link { font-size: 15px; }
+.now-credit { margin: 4px 0 0; color: var(--ink-soft); font-size: 13px; }
+.panel .genre { font-family: var(--head); text-transform: uppercase; letter-spacing: normal; font-weight: 600; color: var(--gold); font-size: 1.15rem; margin: -6px 0 14px; }
+.panel blockquote { margin: 0 0 14px; font-style: italic; font-size: 1.2rem; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .hero { aspect-ratio: 4 / 3; } .hero > img.key { object-position: 30% 30%; } .hero h1 { width: 80%; bottom: 6%; }
+  .panel { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
+  .tab { font-size: 1.1rem; padding: 16px 14px 12px; }
+}
+</style>
+
+<header class="hero">
+  <img class="key" src="site-art/key-art-wide.jpg" alt="Amadeus, a punk violinist, faces Salieri, a conductor, across the stage of the Gale, with the War Anthem saxophone on its dais between them.">
+  <h1><img src="site-art/logo.png" alt="Belenon: Battle of the Bands"></h1>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <p class="eyebrow">New expansion | Belenon: Battle of the Bands</p>
+    <h2>Take the Stage</h2>
+    <p class="lede">The first Battle of the Bands since the Phyrexian invasion is here. On Belenon, music is the Sacred Winds given shape, and a plane that survived the Hush now settles its disputes with songs instead of swords. Ten guilds, each a genre with its own sound and style of play, are heading to the Windriddle Palaces for the Gale. Pick your genre, tune up, and take the stage.</p>
+  </section>
+
+  <section class="features" aria-label="About the set">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="true">The Story</button>
+      <button class="tab" role="tab" id="tab-guilds" aria-controls="panel-guilds" aria-selected="false" tabindex="-1">The Guilds</button>
+      <button class="tab" role="tab" id="tab-mech" aria-controls="panel-mech" aria-selected="false" tabindex="-1">The Mechanics</button>
+      <button class="tab" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false" tabindex="-1">The Cards</button>
+    </div>
+    <div class="wrap">
+      <div class="panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story">
+        <img src="site-art/story.jpg" alt="The War Anthem soprano saxophone stands on the Seat of the Winds in the Windriddle Palaces, a ribbon of red wind coiling around it." loading="lazy">
+        <div>
+          <h3>The Gale</h3>
+          <p>Once a generation, Belenon's Royal Knights call the Gale. The winner's song becomes the Anthem, sung across the plane until the next Gale, and the winning guild takes the Seat of the Winds at court and keeps the War Anthem horn: the jeweled soprano saxophone that played Belenon through the Hush.</p>
+          <p>This is the first Gale since the invasion. Salieri, court composer of the Cadenza Conservatory, expects to win, until his former student Amadeus crashes the contest with a punk band built from Phyrexian scrap.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="story.html">Read the story</a><a class="btn ghost" href="songbook.html">The Songbook</a></div>
+        </div>
+      </div>
+      <div class="panel" id="panel-guilds" role="tabpanel" aria-labelledby="tab-guilds" hidden>
+        <div>
+          <div class="ring" role="radiogroup" aria-label="Choose a guild">
+            <div class="center"><img id="guild-center" src="site-art/emblems/cadenza.jpg" alt=""></div>
+          </div>
+          <div class="now" aria-label="Guild music">
+            <div class="now-head">
+              <p class="now-label">Now playing</p>
+              <button class="now-toggle" id="music-toggle" aria-pressed="true">Music on</button>
+            </div>
+            <p class="now-title" id="now-title"></p>
+            <audio id="guild-audio" loop preload="none"></audio>
+            <a class="now-link" id="now-link" href="#" target="_blank" rel="noopener">Listen on Apple Music</a>
+            <p class="now-credit">Previews courtesy of Apple Music.</p>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <h3 id="guild-name"></h3>
+          <p class="genre" id="guild-genre"></p>
+          <blockquote id="guild-creed"></blockquote>
+          <p id="guild-blurb"></p>
+          <a class="btn" id="guild-link" href="guilds.html">Meet the guilds</a>
+        </div>
+      </div>
+      <div class="panel" id="panel-mech" role="tabpanel" aria-labelledby="tab-mech" hidden>
+        <img src="site-art/mechanics.jpg" alt="The five Sacred Winds stream in colored ribbons across a dark sky, carrying glowing notes." loading="lazy">
+        <div>
+          <h3>Practice, Perform, Play Out</h3>
+          <p><strong>Etudes</strong> are the guilds' practice pieces: find them with <strong>compose</strong>, then play out a quick two-chapter Saga, a setup and its payoff. <strong>Saga creatures</strong> are famous songs whose last verse calls the real legend on stage.</p>
+          <p>Join the band with <strong>Instruments</strong>, and settle old grudges in <strong>Contests</strong>, the set's battles, which reward you for as long as you can keep them standing.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mechanics-article.html">Read the mechanics</a><a class="btn ghost" href="draft-archetypes.html">Draft archetypes</a></div>
+        </div>
+      </div>
+      <div class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+        <img src="site-art/gale.jpg" alt="Every guild plays together on the great stage of the Gale." loading="lazy">
+        <div>
+          <h3>Every Card on the Bill</h3>
+          <p>Browse all 290 cards in Belenon: Battle of the Bands, with full card text and filters for color, rarity and guild.</p>
+          <p>Then see the showcase treatments: legends billed on genre-perfect <strong>Concert Posters</strong>, Magic favorites pressed as <strong>Vinyl Classics</strong>, and 20 full-art basics that join into one map of Belenon. Or crack a 14-card booster and see what you open.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="card-gallery.html">Card Gallery</a><a class="btn ghost" href="showcase-article.html">Showcase Treatments</a><a class="btn ghost" href="sample-pack.html">Crack a Pack</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">Unofficial fan content, not approved or endorsed by Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</footer>
+
+<script src="guilds.js?v=b9c0bc7e"></script>
+<script>
+// Feature tabs: click or arrow keys
+const tabs = [...document.querySelectorAll(".tab")];
+function showTab(t) {
+  tabs.forEach(x => {
+    const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+  guildsOpen = t.id === "tab-guilds";
+  guildsOpen ? playCurrent() : audio.pause();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => showTab(t));
+  t.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    const n = tabs[(i + d + tabs.length) % tabs.length]; showTab(n); n.focus(); e.preventDefault();
+  });
+});
+
+// The guild ring: ten emblems clockwise from the top; picking one fills the teaser and points the link at that guild
+const ring = document.querySelector(".ring");
+const picks = GUILDS.map((g, i) => {
+  const b = document.createElement("button");
+  b.className = "guild-pick"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", g.name);
+  b.style.setProperty("--a", `${-90 + i * 36}deg`);
+  b.innerHTML = `<img src="site-art/emblems/${g.id}.jpg" alt="">`;
+  ring.appendChild(b); return b;
+});
+function pickGuild(i, focus) {
+  const g = GUILDS[i];
+  picks.forEach((b, j) => { b.setAttribute("aria-checked", i === j); b.tabIndex = i === j ? 0 : -1; });
+  document.getElementById("guild-center").src = `site-art/emblems/${g.id}.jpg`;
+  document.getElementById("guild-name").textContent = g.name;
+  document.getElementById("guild-genre").textContent = `${g.genre} · ${g.colorName}`;
+  document.getElementById("guild-creed").textContent = `“${g.creed}”`;
+  document.getElementById("guild-blurb").textContent = g.blurb;
+  const link = document.getElementById("guild-link");
+  link.href = `guilds.html#${g.id}`; link.textContent = `More on the ${g.name.replace(/^The /, "")}`;
+  document.getElementById("now-title").textContent = `${g.song.title} · ${g.song.artist}`;
+  document.getElementById("now-link").href = g.song.link;
+  current = g;
+  if (focus) picks[i].focus();
+  playCurrent();
+}
+
+// Guild music: the song starts when the Guilds tab opens (a click, so the browser lets it play with sound), switches with the
+// guild and fades in, pauses when you leave the tab; the on/off toggle is remembered for this viewer
+const audio = document.getElementById("guild-audio");
+let current, guildsOpen = false, fade;
+let musicOn = true;
+try { musicOn = localStorage.getItem("belenon-music") !== "off"; } catch (e) {}
+const toggle = document.getElementById("music-toggle");
+const showToggle = () => { toggle.setAttribute("aria-pressed", musicOn); toggle.textContent = musicOn ? "Music on" : "Music off"; };
+showToggle();
+toggle.addEventListener("click", () => {
+  musicOn = !musicOn; showToggle();
+  try { localStorage.setItem("belenon-music", musicOn ? "on" : "off"); } catch (e) {}
+  musicOn ? playCurrent() : audio.pause();
+});
+function playCurrent() {
+  if (!guildsOpen || !current || !musicOn) return;
+  if (audio.dataset.song !== current.id) { audio.src = current.song.preview; audio.dataset.song = current.id; }
+  clearInterval(fade); audio.volume = 0;
+  audio.play().catch(() => {});
+  fade = setInterval(() => { audio.volume = Math.min(1, audio.volume + 0.08); if (audio.volume >= 1) clearInterval(fade); }, 60);
+}
+picks.forEach((b, i) => {
+  b.addEventListener("click", () => pickGuild(i));
+  b.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+    pickGuild((i + d + picks.length) % picks.length, true); e.preventDefault();
+  });
+});
+pickGuild(0);
+</script>
+</html>
