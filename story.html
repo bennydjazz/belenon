@@ -1109,7 +1109,7 @@ body { background: var(--bg); font-family: var(--body); margin: 0; }
     : art === "noart" ? c.faces.some(f => !f.art) : true;
   let RR = null;   // this set's faction list, set once the cards are known
   const artMatch = (c, art) => RR ? rrMatch(c, art) : art === "main" ? !artKind(c) : art === "alt" ? !!artKind(c) : art === "basic-map" ? !!c.map : artKind(c) === art;
-  const state = { color: "all", rarity: "all", guild: "all", role: "all", arch: "all", func: "all", art: "main", q: "", sort: "code" };
+  const state = { color: "all", rarity: "all", type: "all", guild: "all", role: "all", arch: "all", func: "all", art: "main", q: "", sort: "code" };
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   /* ---------- symbols ---------- */
@@ -1805,7 +1805,8 @@ body { background: var(--bg); font-family: var(--body); margin: 0; }
     let shown = cards.filter(c => {
       if (!artMatch(c, state.art)) return false;
       if (state.rarity !== "all" && c.rarity !== state.rarity) return false;
-      if (state.type && state.type !== "all" && !c.faces.some(f => new RegExp("\\b" + state.type + "\\b").test(f.type))) return false;
+      // Type filter (user, 2026-12-02): matches any face, so a Saga creature shows under both Saga and Creature
+      if (state.type !== "all" && !c.faces.some(f => new RegExp("\\b" + state.type + "\\b").test(f.type || ""))) return false;
       if (state.color !== "all" && frameOf(c) !== state.color) return false;
       if (state.guild === "none") { if (RR.some(([g]) => c.target.includes(g))) return false; }
       else if (state.guild !== "all" && !c.target.includes(state.guild)) return false;
@@ -1985,7 +1986,8 @@ body { background: var(--bg); font-family: var(--body); margin: 0; }
   }
   fill("f-color", COLORS, "color");
   fill("f-rarity", RARITIES, "rarity");
-  if (document.getElementById("f-type")) fill("f-type", [["all", "All types"], ...["Creature", "Instant", "Sorcery", "Enchantment", "Saga", "Aura", "Artifact", "Equipment", "Land", "Planeswalker", "Legendary"].filter(t => cards.some(c => c.faces.some(f => new RegExp("\\b" + t + "\\b").test(f.type)))).map(t => [t, t === "Legendary" ? "Legendary (any type)" : t])], "type");
+  if (document.getElementById("f-type")) fill("f-type", [["all", "All types"], ...["Creature", "Instant", "Sorcery", "Enchantment", "Saga", "Aura", "Artifact", "Equipment", "Land", "Planeswalker", "Battle", "Legendary"]
+    .filter(t => cards.some(c => c.faces.some(f => new RegExp("\\b" + t + "\\b").test(f.type || "")))).map(t => [t, t === "Legendary" ? "Legendary (any type)" : t])], "type");
   RR = RR_SETS[(cards[0] || {}).set_code] || null;
   if (RR) {
     document.getElementById("l-art").hidden = true;   // Roots and Remix: no Art or Role filters (user, 2026-11-27)
